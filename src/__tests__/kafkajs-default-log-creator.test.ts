@@ -5,11 +5,19 @@ import { Kafka, logLevel } from 'kafkajs';
 describe('kafkajs with logCreator: undefined', () => {
   function logOnce(options: { logCreator?: undefined }): string[] {
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    // kafkajs reads KAFKAJS_LOG_LEVEL and it overrides the logLevel option, so isolate the test from the environment
+    const previousLevel = process.env.KAFKAJS_LOG_LEVEL;
+    delete process.env.KAFKAJS_LOG_LEVEL;
     try {
       const kafka = new Kafka({ brokers: ['kafka:9092'], logLevel: logLevel.ERROR, ...options });
       kafka.logger().error('some message', { detail: 1 });
       return errorSpy.mock.calls.map((call) => String(call[0]));
     } finally {
+      if (previousLevel === undefined) {
+        delete process.env.KAFKAJS_LOG_LEVEL;
+      } else {
+        process.env.KAFKAJS_LOG_LEVEL = previousLevel;
+      }
       errorSpy.mockRestore();
     }
   }
