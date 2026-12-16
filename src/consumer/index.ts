@@ -199,7 +199,8 @@ export class ConsumerRouter {
     } else {
       const kafka = new Kafka({
         brokers: kafkaHost.split(','),
-        logLevel: config.kafkaJSLogs
+        logLevel: config.kafkaJSLogs,
+        logCreator: config.kafkaJSLogCreator
       });
 
       const topics = this.routes.map((route) => route.topic).filter((value, index, array) => array.indexOf(value) === index);

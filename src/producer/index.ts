@@ -84,7 +84,8 @@ export async function createProducer(host: string): Promise<Producer> {
   const kafka = new Kafka({
     brokers: host.split(','),
     retry: config.producer?.retryOptions,
-    logLevel: config.kafkaJSLogs
+    logLevel: config.kafkaJSLogs,
+    logCreator: config.kafkaJSLogCreator
   });
 
   const producer = kafka.producer({
