@@ -66,6 +66,7 @@ setConfig({
 | consumer.shutdownTimeoutMs | number | How long `stop()` waits for the messages already in flight to finish before disconnecting anyway. Keep it below the pod's remaining `terminationGracePeriodSeconds`, otherwise the SIGKILL arrives first and the wait buys nothing | *optional* <br/> default: 10000 |
 | debug | false or Debug | Increase library logging based on Debug level | *optional* default: false |
 | kafkaJSLogs | kafkajs.logLevel | Set kafkajs logs for connection, commits and streamings | *optional* default: kafkajs.logLevel.NOTHING |
+| kafkaJSLogCreator | kafkajs.logCreator | Custom kafkajs log creator, to change how (or at which level) a kafkajs log entry is written. It only receives the entries at or above `kafkaJSLogs`, so with the default (`NOTHING`) it receives none | *optional* <br/> default: kafkajs default console logger |
 | onlyTesting | boolean | Avoid kafka server communication, instead of send/consume messages it will be enable extra methods for unit testing | *optional* <br/> default: false
 
 ## Usage

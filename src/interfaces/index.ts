@@ -1,4 +1,4 @@
-import { CompressionTypes, logLevel, RetryOptions, DefaultPartitioner, LegacyPartitioner } from 'kafkajs';
+import { CompressionTypes, logCreator, logLevel, RetryOptions, DefaultPartitioner, LegacyPartitioner } from 'kafkajs';
 
 export enum Debug {
   NONE = 6,
@@ -46,6 +46,8 @@ export interface Config {
   };
   debug?: false | Debug;
   kafkaJSLogs?: logLevel;
+  /** custom kafkajs log creator, to change how (or at which level) kafkajs entries are written; it only receives entries at or above `kafkaJSLogs` */
+  kafkaJSLogCreator?: logCreator;
   /** set to true if you want to avoid connecting to kafka and make some functionalities available */
   onlyTesting?: boolean;
 }
